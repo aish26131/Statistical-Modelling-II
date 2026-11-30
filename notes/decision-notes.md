@@ -227,3 +227,6 @@ Limitations:
 These limitations will be reflected in the report so that the conclusions remain proportionate to the evidence.
 
 
+
+analysis 3 update: 
+Goodness of fit: Lipsitz test (10 groups by fitted score), LR = 12.46 on 9 df, p = 0.19, so no evidence of lack of fit. Club modelled as a random intercept and tested by LRT with the p-value halved for the boundary: LR = 2.32, p = 0.06, so not included; the fixed-effect test (p = 0.03) is reported as a limitation.
