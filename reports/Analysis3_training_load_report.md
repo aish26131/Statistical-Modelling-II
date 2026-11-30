@@ -1,4 +1,4 @@
-## Analysis 3: Which player characteristics are associated with training load?
+## Question 3: Which player characteristics are associated with training load?
 
 **Data.** We used data on all 620 players across the 24 clubs in the league. Training load is recorded on an ordered scale from 1 (lowest) to 5 (highest): most players were at level 3 (38.5%), and 36.8% had a high load (level 4 or 5). Table 4 shows that the percentage of players with a high load rises with minutes played, from 29% in the lowest third to 47% in the highest third. Looked at alone, position suggests that goalkeepers have the highest loads (48%) and that forwards and defenders do not differ (both 34%). However, position and minutes are closely linked: goalkeepers played the most minutes on average (3335) and forwards the fewest (2108). Within each third of minutes played, forwards generally have a higher percentage of high loads than defenders. Position and minutes therefore need to be modelled together. Some groups are small (only 3 goalkeepers are in the lowest third of minutes), so percentages for those groups are unreliable.
 
