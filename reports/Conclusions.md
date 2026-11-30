@@ -1,0 +1,11 @@
+## Conclusions
+
+**Player injury risk (Section 1).** Age, training load and previous injuries were all positively associated with injury. Each additional year of age, training load level and previous injury was associated with 11.1%, 37.7% and 66.7% higher odds of injury respectively (Table 1). For a 25-year-old with one previous injury, the estimated injury probability rose from 11.9% at training load level 2 to 26.0% at level 5. Allowing for differences between clubs did not improve the model.
+
+**Ashford's home scoring (Question 2).** After accounting for the opponent's final league position, Ashford's expected scoring rate at home was twice that away (rate ratio 2.00, 95% CI 1.17–3.42). The home advantage remained when both fixtures against the bottom-ranked club, including the 8–0 win, were removed (1.88, 1.05–3.39). The association with opponent rank was less robust: its interval included no change once those fixtures were removed.
+
+**Training load (Analysis 3).** Players who had played more minutes, and forwards and midfielders, tended to have higher training loads. Each additional 1000 minutes was associated with roughly double the odds of a higher training load (OR 2.02, 1.59–2.56), and among players with the same playing time, forwards had about twice the odds of defenders (OR 1.97, 1.30–2.98).
+
+**Taken together.** Sections 1 and 3 are linked: higher training load is associated with higher injury odds, and the players most likely to carry high training loads are those with the most playing time and those in attacking positions. These players may be the most useful to monitor, although our analyses cannot show that reducing their training load would reduce injuries.
+
+**Limitations.** All three analyses use observational data from a single season, so they describe associations rather than causal effects; unmeasured factors such as fitness, playing style or club training policy may explain them. The injury and training-load models explain only a modest part of the variation in their responses (McFadden's pseudo-R² of 0.093 and 0.023), and the injury effect sizes were sensitive, though not in direction, to influential observations. The scoring analysis covers one club's 46 matches, so its confidence intervals are wide, and it treats final league position as a numeric, season-end summary of opponent strength.
