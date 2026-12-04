@@ -34,5 +34,5 @@ Decisions and tasks:
 - Aishvini: Group Contribution Summary (log) and submitting it – deadline [13/12]
 - Lily: assemble the final report PDF and submit it – deadline [13/12]
 
-Part of lily’s submission task: executive summary, checking the R appendix runs, trimming to 4 pages
+Lily: checked the R appendix runs, trimming to 4 pages
   
