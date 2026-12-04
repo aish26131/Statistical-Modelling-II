@@ -23,3 +23,16 @@ lily did Question 3 (training load). Chose the question, fitted and selected the
 Lily: wrote the Analysis 3 report section and R code. Then added goodness-of-fit test and exploratory table following the Week 11 marking criteria 
 
 Lily wrote conclusions section 
+
+## Group meeting – 4 Dec (held in the WhatsApp group chat)
+
+Present:Lily Aishvini, Zhuoning
+Absent: Ash, Jordan (both in the group chat where the meeting took place; did not respond)
+
+Decisions and tasks:
+- Zhuoning: Week 5 suggestions – deadline [13/12]
+- Aishvini: Group Contribution Summary (log) and submitting it – deadline [13/12]
+- Lily: assemble the final report PDF and submit it – deadline [13/12]
+
+Part of lily’s submission task: executive summary, checking the R appendix runs, trimming to 4 pages
+  
