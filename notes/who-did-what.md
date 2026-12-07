@@ -10,6 +10,10 @@ Lily uploaded the Week 3 Code and Outputs
 
 Lily uploaded the Week 9 Code and Outputs
 
+Lily messaged Ash and Jordan on the group chat to ask for an update on their contributions. They replied they would try to get it working. they did not contribute further.
+
+Because Ash and Jordan didn’t contribute, the analysis and writing were split between Lily, Aishvini and Zhuoning. 
+
 Aishvini uploaded the Week 10 Code and Outputs.
 
 Aishvini uploaded the Week 11 Code and Outputs.
@@ -23,8 +27,7 @@ lily did Question 3 (training load). Chose the question, fitted and selected the
 Lily: wrote the Analysis 3 report section and R code. Then added goodness-of-fit test and exploratory table following the Week 11 marking criteria 
 
 Lily wrote conclusions section 
-
-## Group meeting – 4 Dec (held in the WhatsApp group chat)
+Lily organised 4 Dec call (held in the WhatsApp group chat)
 
 Present:Lily Aishvini, Zhuoning
 Absent: Ash, Jordan (both in the group chat where the meeting took place; did not respond)
@@ -36,6 +39,8 @@ Decisions and tasks:
 
 Lily: checked the R appendix runs, trimming to 4 pages
 
-Lily uploaded draft for final report for group to read through to ensure they are happy
+Lily created the final report and has uploaded draft for group to read through to ensure they are happy
+
+Lily will check the Rcode on the final report 
 
   
