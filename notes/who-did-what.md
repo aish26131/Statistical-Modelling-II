@@ -35,4 +35,7 @@ Decisions and tasks:
 - Lily: assemble the final report PDF and submit it – deadline [13/12]
 
 Lily: checked the R appendix runs, trimming to 4 pages
+
+Lily uploaded draft for final report for group to read through to ensure they are happy
+
   
