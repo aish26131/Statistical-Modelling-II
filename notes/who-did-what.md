@@ -41,6 +41,5 @@ Lily: checked the R appendix runs, trimming to 4 pages
 
 Lily created the final report and has uploaded draft for group to read through to ensure they are happy
 
-Lily will check the Rcode on the final report 
-
+Lily checked R code and found an error. she correct and submitted a new draft onto the workspace. she let the group know to check the new report to ensure they are happy with it. once confirmed, Lily will submit 
   
