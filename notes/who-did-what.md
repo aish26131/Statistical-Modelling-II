@@ -26,6 +26,8 @@ lily did Question 3 (training load). Chose the question, fitted and selected the
 
 Lily: wrote the Analysis 3 report section and R code. Then added goodness-of-fit test and exploratory table following the Week 11 marking criteria 
 
+Aishvini wrote the executive summary section
+
 Lily wrote conclusions section 
 Lily organised 4 Dec call (held in the WhatsApp group chat)
 
