@@ -1,1 +1,4 @@
+**Ash - Week 5: Residuals and Diagnostics**
 
+Developed the Week 5 diagnostic analysis, revisiting the binomial logistic regression models from Weeks 3 and 4, incorporating Pearson and deviance residuals, leverage, Cook's distance, parametric bootstrap goodness-of-fit testing, model specification tests and sensitivity analysis.
+Ran and verified the R script, reviewed the statistical findings and uploaded the corresponding code, diagnostic plots, numerical outputs and analytical write-up.
