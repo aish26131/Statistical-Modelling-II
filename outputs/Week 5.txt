@@ -1,0 +1,155 @@
+WEEK 5 — INDEPENDENT PYTHON VERIFICATION (NOT R CONSOLE OUTPUT)
+
+                 Generalized Linear Model Regression Results                  
+==============================================================================
+Dep. Variable:                injured   No. Observations:                  620
+Model:                            GLM   Df Residuals:                      618
+Model Family:                Binomial   Df Model:                            1
+Link Function:                  Logit   Scale:                          1.0000
+Method:                          IRLS   Log-Likelihood:                -291.63
+Date:                Fri, 11 Dec 2026   Deviance:                       583.27
+Time:                        20:28:57   Pearson chi2:                     620.
+No. Iterations:                     5   Pseudo R-squ. (CS):            0.01829
+Covariance Type:            nonrobust                                         
+=================================================================================
+                    coef    std err          z      P>|z|      [0.025      0.975]
+---------------------------------------------------------------------------------
+(Intercept)      -2.6431      0.374     -7.064      0.000      -3.376      -1.910
+training_load     0.3513      0.105      3.343      0.001       0.145       0.557
+=================================================================================
+
+                 Generalized Linear Model Regression Results                  
+==============================================================================
+Dep. Variable:                    win   No. Observations:                   46
+Model:                            GLM   Df Residuals:                       43
+Model Family:                Binomial   Df Model:                            2
+Link Function:                  Logit   Scale:                          1.0000
+Method:                          IRLS   Log-Likelihood:                -27.205
+Date:                Fri, 11 Dec 2026   Deviance:                       54.409
+Time:                        20:28:57   Pearson chi2:                     44.8
+No. Iterations:                     4   Pseudo R-squ. (CS):             0.1826
+Covariance Type:            nonrobust                                         
+=================================================================================
+                    coef    std err          z      P>|z|      [0.025      0.975]
+---------------------------------------------------------------------------------
+(Intercept)      -2.0201      0.842     -2.399      0.016      -3.670      -0.370
+opponent_rank     0.0884      0.049      1.813      0.070      -0.007       0.184
+home_awayHome     1.5869      0.671      2.366      0.018       0.272       2.902
+=================================================================================
+
+                 Generalized Linear Model Regression Results                  
+==============================================================================
+Dep. Variable:                injured   No. Observations:                  620
+Model:                            GLM   Df Residuals:                      616
+Model Family:                Binomial   Df Model:                            3
+Link Function:                  Logit   Scale:                          1.0000
+Method:                          IRLS   Log-Likelihood:                -269.63
+Date:                Fri, 11 Dec 2026   Deviance:                       539.27
+Time:                        20:28:57   Pearson chi2:                     656.
+No. Iterations:                     5   Pseudo R-squ. (CS):            0.08554
+Covariance Type:            nonrobust                                         
+=================================================================================
+                    coef    std err          z      P>|z|      [0.025      0.975]
+---------------------------------------------------------------------------------
+(Intercept)      -5.7886      0.859     -6.740      0.000      -7.472      -4.105
+training_load     0.3201      0.110      2.902      0.004       0.104       0.536
+age               0.1053      0.029      3.622      0.000       0.048       0.162
+prev_injuries     0.5113      0.091      5.611      0.000       0.333       0.690
+=================================================================================
+
+          n  k  residual_df    deviance         AIC         BIC  converged  min_fitted  max_fitted  McFadden_R2     pearson  pearson_ratio     brier  null_brier  leverage_cutoff  high_leverage  max_leverage  cook_cutoff  high_cook  high_cook_4n  max_cook  std_deviance_over_2  std_pearson_over_2  std_deviance_over_3  high_both
+injury  620  2          618  583.269039  587.269039  596.128478          1    0.091805    0.291829     0.019244  620.398503       1.003881  0.148288    0.151080         0.006452             70      0.007953     0.012987          3            36  0.031542                   18                  56                    0          0
+win      46  3           43   54.409407   60.409407   65.895331          1    0.126569    0.844075     0.145615   44.774134       1.041259  0.204350    0.249527         0.130435              0      0.112975     0.200000          0             1  0.096535                    0                   1                    0          0
+
+ training_load   n  observed  probability  expected  observed_rate  grouped_pearson  observed_lower  observed_upper
+             1  20         3     0.091805  1.836103       0.150000         0.901315        0.052369        0.360419
+             2 133        15     0.125596 16.704261       0.112782        -0.445930        0.069549        0.177755
+             3 239        38     0.169503 40.511190       0.158996        -0.432935        0.118083        0.210697
+             4 158        41     0.224813 35.520426       0.259494         1.044250        0.197426        0.332978
+             5  70        18     0.291829 20.428020       0.257143        -0.638366        0.169293        0.370261
+
+Grouped Pearson X2=2.6966246983, df=3, approximate p=0.4408011963
+
+    B  seed  observed_statistic  exceedances  p_bootstrap     MCSE  failed
+10000  6134            2.696625         4387     0.438756 0.004962       0
+
+                   comparison  AIC_original  AIC_alternative       LR  df  p_value
+    Injury: numeric vs factor    587.269039       590.707635 2.561404   3 0.464296
+Win: linear vs quadratic rank     60.409407        61.297434 1.111973   1 0.291653
+
+ data_row             team position  training_load  injured   fitted     cook
+      101 Dunmore Athletic      DEF              1        1 0.091805 0.031542
+      238  Jarrow Athletic      FWD              1        1 0.091805 0.031542
+      281     Kelwick Town       GK              1        1 0.091805 0.031542
+
+                   sample   n          term  odds_ratio  lower_95  upper_95      p_value
+              All players 620   (Intercept)    0.071140  0.034167  0.148123 1.621595e-12
+              All players 620 training_load    1.420939  1.156411  1.745978 8.297059e-04
+Excluding Cook > 8/(n-2k) 617   (Intercept)    0.053033  0.024685  0.113933 5.177370e-14
+Excluding Cook > 8/(n-2k) 617 training_load    1.533790  1.240877  1.895846 7.620955e-05
+     Excluding Cook > 4/n 584   (Intercept)    0.037670  0.015040  0.094348 2.565378e-12
+     Excluding Cook > 4/n 584 training_load    1.533866  1.187566  1.981147 1.050111e-03
+
+                              model   n   deviance        AIC        BIC        LR  df_added      p_value
+                 Training load only 620 583.269039 587.269039 596.128478       NaN       NaN          NaN
+Adjusted: age and previous injuries 620 539.269833 547.269833 564.988711 43.999205       2.0 2.790576e-10
+
+    sample   n          term  odds_ratio  lower_95  upper_95      p_value
+Unadjusted 620   (Intercept)    0.071140  0.034167  0.148123 1.621595e-12
+Unadjusted 620 training_load    1.420939  1.156411  1.745978 8.297059e-04
+  Adjusted 620   (Intercept)    0.003062  0.000569  0.016487 1.588241e-11
+  Adjusted 620 training_load    1.377203  1.109502  1.709494 3.704678e-03
+  Adjusted 620           age    1.111075  1.049523  1.176237 2.920066e-04
+  Adjusted 620 prev_injuries    1.667435  1.394716  1.993481 2.010192e-08
+
+home_away rank_band  n  observed_wins  expected_wins  observed_rate  predicted_rate
+     Away       1-8  8              1       1.334319       0.125000        0.166790
+     Away      9-16  7              2       2.075101       0.285714        0.296443
+     Away     17-24  8              4       3.590580       0.500000        0.448822
+     Home       1-8  8              5       3.930218       0.625000        0.491277
+     Home      9-16  7              4       4.694292       0.571429        0.670613
+     Home     17-24  8              6       6.375490       0.750000        0.796936
+
+home_away  goals_scored  goals_conceded  opponent_rank  data_row  win  home_awayHome   fitted  pearson  deviance  std_pearson  std_deviance  leverage     cook  high_leverage  high_cook  high_cook_4n rank_band
+     Away             2               1              6        27    1              0 0.183987 2.105981  1.840048     2.169788      1.895798  0.057949 0.096535          False      False          True       1-8
+
+              sample  n          term  odds_ratio  lower_95  upper_95  p_value
+         All matches 46   (Intercept)    0.132647  0.025465  0.690968 0.016440
+         All matches 46 opponent_rank    1.092443  0.992839  1.202040 0.069885
+         All matches 46 home_awayHome    4.888744  1.312687 18.206791 0.018002
+Excluding opponent 6 44   (Intercept)    0.073048  0.011001  0.485048 0.006747
+Excluding opponent 6 44 opponent_rank    1.121914  1.010398  1.245737 0.031267
+Excluding opponent 6 44 home_awayHome    5.857132  1.419497 24.167711 0.014509
+
+ omitted_rank  home_OR  home_lower  home_upper   home_p  rank_OR  rank_lower  rank_upper   rank_p
+            1 4.328667    1.132799   16.540764 0.032169 1.106434    0.998457    1.226088 0.053541
+            2 5.014188    1.335973   18.819300 0.016883 1.075535    0.974524    1.187015 0.147856
+            3 5.034738    1.338103   18.943673 0.016812 1.076567    0.976165    1.187295 0.139664
+            4 4.282730    1.128662   16.250895 0.032526 1.099162    0.995382    1.213763 0.061689
+            5 4.271440    1.127581   16.180838 0.032622 1.097256    0.994657    1.210438 0.063877
+            6 5.857132    1.419497   24.167711 0.014509 1.121914    1.010398    1.245737 0.031267
+            7 5.132142    1.347928   19.540281 0.016498 1.081920    0.982852    1.190974 0.108057
+            8 4.246852    1.125117   16.030116 0.032847 1.092968    0.993115    1.202862 0.068964
+           10 4.236873    1.124067   15.969765 0.032945 1.091214    0.992495    1.199753 0.071186
+           11 6.876476    1.679184   28.160062 0.007349 1.099443    0.994814    1.215075 0.063155
+           12 6.870970    1.678533   28.125881 0.007356 1.099042    0.994642    1.214401 0.063668
+           13 4.229951    1.123310   15.928367 0.033016 1.090112    0.992046    1.197872 0.072821
+           14 4.229648    1.123268   15.926675 0.033020 1.090140    0.992013    1.197974 0.072912
+           15 5.434625    1.377373   21.443107 0.015641 1.100623    0.997956    1.213853 0.054977
+           16 4.232032    1.123502   15.941310 0.032999 1.090795    0.992126    1.199277 0.072403
+           17 5.546137    1.388111   22.159351 0.015349 1.107803    1.002548    1.224109 0.044436
+           18 6.889408    1.680356   28.246357 0.007341 1.101245    0.995098    1.218715 0.062185
+           19 4.243603    1.124679   16.011833 0.032890 1.093342    0.992791    1.204076 0.069830
+           20 5.159339    1.351090   19.701709 0.016387 1.078434    0.978874    1.188120 0.126528
+           21 4.257518    1.126059   16.097252 0.032764 1.096177    0.993653    1.209278 0.066815
+           22 4.266711    1.126946   16.154127 0.032684 1.097968    0.994249    1.212507 0.064882
+           23 5.082198    1.343306   19.227736 0.016632 1.074077    0.973228    1.185377 0.155446
+           24 5.059494    1.340986   19.089296 0.016707 1.072858    0.971332    1.184997 0.165586
+
+      home_OR   rank_OR    home_p    rank_p
+min  4.229648  1.072858  0.007341  0.031267
+max  6.889408  1.121914  0.033020  0.165586
+
+Pair exclusion p<.05: home=23/23, rank=2/23
+
+Python 3.13.5, statsmodels 0.14.6, scipy 1.17.0, numpy 2.3.5, pandas 2.2.3. Bootstrap refits converged in 6 iterations; five refits independently cross-checked.

@@ -1,0 +1,3 @@
+model,n,deviance,AIC,BIC,LR,df_added,p_value
+Training load only,620,583.269038782,587.269038782,596.128477738,,,
+Adjusted: age and previous injuries,620,539.269833283,547.269833283,564.988711195,43.9992054996,2,2.79057642972e-10

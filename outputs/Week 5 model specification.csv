@@ -1,0 +1,3 @@
+comparison,AIC_original,AIC_alternative,LR,df,p_value
+Injury: numeric vs factor,587.269038782,590.707634951,2.56140383137,3,0.46429616502
+Win: linear vs quadratic rank,60.4094071778,61.2974341538,1.11197302399,1,0.291653458747
