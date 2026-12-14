@@ -1,6 +1,7 @@
 Aishvini uploaded the Week 2 Code and Outputs.
 
-Zhuoning uploaded the Week 4 Code and Outputs
+Zhuoning completed the Week 4 binomial logistic regression analysis investigating the relationship between training load and injury probability. 
+Calculated odds ratios and 95% confidence intervals, compared the model with an intercept-only model using a likelihood ratio test, and produced a plot comparing observed injury proportions with fitted probabilities. Uploaded the corresponding R code and outputs.
 
 Aishvini uploaded the Week 6 Code and Outputs.
 
