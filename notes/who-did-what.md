@@ -1,7 +1,6 @@
 Aishvini uploaded the Week 2 Code and Outputs.
 
 Zhuoning completed the Week 4 binomial logistic regression analysis investigating the relationship between training load and injury probability. 
-Calculated odds ratios and 95% confidence intervals, compared the model with an intercept-only model using a likelihood ratio test, and produced a plot comparing observed injury proportions with fitted probabilities. Uploaded the corresponding R code and outputs.
 
 Aishvini uploaded the Week 6 Code and Outputs.
 
@@ -23,7 +22,9 @@ Aishvini uploaded the Week 11 Code and Outputs.
 
 Aishvini did Question 1 on the report and uploaded Outputs of plots.
 
-Zhuoning did Question 2 on the report
+Zhuoning did Question 2 (home and away scoring). Developed the research question, conducted exploratory analysis and fitted Poisson regression models to investigate Ashford United's scoring rate after accounting for opponent rank. Compared models using likelihood ratio tests and AIC, assessed an interaction between venue and opponent rank, checked model diagnostics and performed sensitivity analysis.
+
+Zhuoning wrote the Analysis 2 report section and its R code appendix, interpreted the estimated rate ratios and confidence intervals, discussed the limitations of the analysis and uploaded the corresponding R script, model selection table, rate ratio table and paired-goals plot to the shared repository.
 
 lily did Question 3 (training load). Chose the question, fitted and selected the proportional odds model, checked assumptions, uploaded code and outputs.
 
