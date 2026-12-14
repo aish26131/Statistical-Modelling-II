@@ -142,6 +142,113 @@ We acknowledge that the estimated associations are sensitive in magnitude to the
 These limitations were incorporated into the report to ensure that the conclusions remain proportionate to the statistical evidence.
 
 
+Analysis 2: Home and Away Scoring — Analytical Decisions Log
+
+Research question: How does Ashford United's scoring rate differ between home and away after accounting for the opponent's final league position?
+
+1. Choice of research question
+
+We selected this research question to investigate whether Ashford United demonstrated a home scoring advantage and whether this association remained after accounting for opponent strength.
+
+The dataset contained 46 matches against 23 opponents, with each opponent played once at home and once away. This provided a balanced structure for comparing scoring performance across venues against the same opposition.
+
+The analysis extended the group's Week 6 Poisson regression work and complemented the other research questions by examining match-level performance.
+
+2. Data preparation and exploratory analysis
+
+We checked the relevant variables for missing values and verified that each opponent contributed exactly one home and one away fixture.
+
+We selected goals scored as the response variable, with venue and opponent rank as explanatory variables. Away matches were used as the reference category to allow direct interpretation of the estimated home scoring advantage.
+
+Ashford scored 40 goals across 23 home matches, giving an average of 1.74 goals per match, compared with 20 goals across 23 away matches, giving an average of 0.87 goals per match.
+
+To investigate whether the observed difference was consistent across opponents, we calculated and plotted the difference between home and away goals against each opponent.
+
+Ashford scored more goals at home against 13 opponents, the same number against seven and fewer against three. These findings motivated further investigation using regression modelling.
+
+3. Choice of statistical model
+
+We selected a Poisson generalised linear model with a log link because the response variable represented non-negative integer counts of goals scored per match.
+
+The log link allowed regression coefficients to be exponentiated and interpreted as scoring rate ratios.
+
+Opponent rank was included to account for differences in opposition strength. Final league position was treated as a numerical predictor, with rank 1 representing the highest-ranked team.
+
+This specification assumes that each one-place change in opponent rank is associated with a constant proportional change in the expected scoring rate.
+
+4. Model selection
+
+We compared three candidate Poisson regression models:
+
+- Model 1: Opponent rank only.
+- Model 2: Opponent rank and venue.
+- Model 3: Opponent rank, venue and their interaction.
+
+Nested models were compared using likelihood ratio tests at the 5% significance level, supplemented by AIC.
+
+Adding venue to the rank-only model significantly improved model fit (χ²(1) = 6.80, p = 0.009). AIC decreased from 138.23 to 133.43.
+
+This provided evidence that venue was associated with scoring performance after accounting for opponent rank.
+
+We therefore retained venue and opponent rank in the model.
+
+5. Assessment of interaction effects
+
+We investigated whether the association between venue and scoring depended on the strength of the opposition by including an interaction between venue and opponent rank.
+
+The interaction did not significantly improve model fit (χ²(1) = 0.36, p = 0.548), and AIC increased from 133.43 to 135.07.
+
+We therefore retained the simpler additive model, which estimates a common home-to-away scoring rate ratio across opponent ranks.
+
+6. Model diagnostics and assessment of dispersion
+
+We assessed the suitability of the Poisson model by calculating the Pearson dispersion statistic.
+
+The estimated dispersion was 0.99, close to the expected value of one under the Poisson model. This provided no indication of substantial overdispersion, supporting the use of the standard Poisson model.
+
+Cook's distance was examined to identify potentially influential observations. The 8–0 home victory against the bottom-ranked opponent was identified as the most influential fixture.
+
+We retained this observation in the primary analysis because it represented a genuine match result and was part of the season being investigated.
+
+7. Sensitivity analysis
+
+To assess whether the most influential fixture substantially affected the conclusions, we refitted the model after excluding both matches against the bottom-ranked opponent.
+
+Both fixtures were removed to preserve the balanced home and away structure for the remaining opponents.
+
+The estimated home-to-away scoring rate ratio decreased from 2.00 (95% CI: 1.17–3.42) to 1.88 (95% CI: 1.05–3.39).
+
+The estimated association between venue and scoring therefore remained statistically significant after excluding the influential opponent, although the confidence interval remained wide.
+
+The opponent rank rate ratio decreased from 1.056 (95% CI: 1.016–1.097) to 1.025 (95% CI: 0.983–1.069).
+
+This indicated that the estimated association with opponent rank was more sensitive to the inclusion of the bottom-ranked opponent than the estimated home scoring advantage.
+
+8. Interpretation and presentation of results
+
+We reported exponentiated regression coefficients as rate ratios with 95% Wald confidence intervals to make the results easier to interpret.
+
+After accounting for opponent rank, Ashford's estimated scoring rate was twice as high at home as away.
+
+The fitted model also suggested that each one-place decrease in opponent league position was associated with an approximately 5.6% increase in Ashford's expected scoring rate. However, the sensitivity analysis indicated that this finding should be interpreted cautiously.
+
+A paired-goals plot was produced to illustrate differences in scoring against individual opponents and complement the regression results.
+
+9. Final model and limitations
+
+Our final model was a Poisson regression model containing venue and opponent rank as additive predictors.
+
+Several limitations were considered:
+
+- The dataset covered only one football club and one season, limiting the generalisability of the findings.
+- The sample size of 46 matches resulted in relatively wide confidence intervals.
+- Treating opponent rank as numerical assumes a constant proportional change in expected scoring for each one-place difference in rank.
+- Final league position summarises performance across the entire season and is therefore a retrospective measure of opponent strength.
+- Matches against the same opponent may share characteristics that are not fully captured by opponent rank.
+- The association between venue and scoring cannot establish a causal home advantage.
+- The estimated association with opponent rank was sensitive to the inclusion of the bottom-ranked opponent.
+
+These limitations were considered when interpreting the results to ensure that the conclusions remained proportionate to the available evidence.
 
 
 Analysis 3: Player Training Load — Analytical Decisions Log
