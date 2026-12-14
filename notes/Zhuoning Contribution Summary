@@ -1,0 +1,13 @@
+Zhuoning Cui – Contributions
+
+- Completed and uploaded the Week 4 R code and statistical outputs, investigating the relationship between training load and player injury probability using binomial logistic regression.
+- Calculated odds ratios, 95% confidence intervals and predicted injury probabilities, and produced graphical comparisons of observed and fitted probabilities.
+- Developed the research question for Analysis 2, investigating whether Ashford United's scoring rate differed between home and away matches after accounting for opponent strength.
+- Conducted exploratory data analysis and produced a paired comparison of home and away goals against the same opponents.
+- Developed and fitted Poisson regression models, extending the group's Week 6 analysis.
+- Compared candidate models using likelihood ratio tests and AIC, and assessed whether the association between venue and scoring varied with opponent rank.
+- Conducted model diagnostics, including Pearson dispersion and Cook's distance, and performed sensitivity analysis to assess the influence of extreme observations.
+- Calculated and interpreted adjusted scoring rate ratios and 95% confidence intervals.
+- Wrote the Analysis 2 section of the final group report, including the methodology, statistical findings, interpretation and limitations.
+- Prepared the corresponding R code appendix and uploaded the analysis code, statistical tables and graphical outputs to the shared GitHub repository.
+- Attended the group meeting on 4 December and participated in discussions about the final project and allocation of remaining tasks.
