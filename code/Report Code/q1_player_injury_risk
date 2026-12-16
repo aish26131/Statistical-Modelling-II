@@ -1,0 +1,222 @@
+# 1. Load package and import data
+library(lme4)
+players <- read.csv("league_players.csv")
+# Inspect dataset and check missing values
+head(players)
+dim(players)
+names(players)
+length(unique(players$team))
+colSums(is.na(players))
+# 2. Exploratory data analysis
+# Overall injury frequency and percentage
+table(players$injured)
+mean(players$injured) * 100
+# Injury proportions by training load and position
+aggregate(injured ~ training_load, data = players, FUN = mean)
+aggregate(injured ~ position, data = players, FUN = mean)
+# Mean age and previous injuries by injury status
+aggregate(age ~ injured, data = players, FUN = mean)
+aggregate(prev_injuries ~ injured, data = players, FUN = mean)
+# Plot observed injury percentages by training load
+injury_load <- aggregate(injured ~ training_load,
+data = players, FUN = mean)
+barplot(injury_load$injured * 100,
+names.arg = injury_load$training_load,
+xlab = "Training load", ylab = "Injured players (%)",
+col = "steelblue", ylim = c(0, 30))
+# Joint injury proportions and subgroup sizes
+players$injury_history <- factor(ifelse(players$prev_injuries == 0,
+"No previous injuries", "Previous injuries"))
+with(players, tapply(injured, list(training_load, injury_history), mean))
+with(players, table(training_load, injury_history))
+# 3. Logistic regression and model selection
+# Fit nested candidate models
+M0 <- glm(injured ~ 1, family = binomial, data = players)
+M1 <- glm(injured ~ age, family = binomial, data = players)
+M2 <- glm(injured ~ age + training_load,
+family = binomial, data = players)
+M3 <- glm(injured ~ age + training_load + prev_injuries,
+family = binomial, data = players)
+M4 <- glm(injured ~ age + training_load + prev_injuries + position,
+family = binomial, data = players)
+# Compare models and adjusted predictor contributions
+AIC(M0, M1, M2, M3, M4)
+BIC(M0, M1, M2, M3, M4)
+anova(M0, M1, M2, M3, M4, test = "Chisq")
+drop1(M4, test = "Chisq")
+# 4. Representation of training load
+# Compare numerical and categorical training load
+M5 <- glm(injured ~ age + factor(training_load) + prev_injuries,
+family = binomial, data = players)
+AIC(M3, M5)
+BIC(M3, M5)
+anova(M3, M5, test = "Chisq")
+# 5. Nonlinearity and interaction
+# Test quadratic terms and a training load–injury history interaction
+M6 <- update(M3, . ~ . + I(age^2))
+M7 <- update(M3, . ~ . + I(prev_injuries^2))
+M8 <- update(M3, . ~ . + training_load:prev_injuries)
+AIC(M3, M6, M7, M8)
+BIC(M3, M6, M7, M8)
+anova(M3, M6, test = "Chisq")
+anova(M3, M7, test = "Chisq")
+anova(M3, M8, test = "Chisq")
+# Retain the parsimonious main-effects model
+final_glm <- M3
+# Adjusted likelihood ratio tests for retained predictors
+drop1(final_glm, test = "Chisq")
+# 6. Club-level variation
+# Fit a club-level random-intercept model
+final_glmm <- glmer(
+injured ~ age + training_load + prev_injuries + (1 | team),
+family = binomial, data = players,
+control = glmerControl(optimizer = "bobyqa")
+)
+AIC(final_glm, final_glmm)
+BIC(final_glm, final_glmm)
+VarCorr(final_glmm)
+isSingular(final_glmm)
+summary(final_glm)
+summary(final_glmm)
+# Retain standard logistic regression: zero estimated club variance
+# and lower AIC and BIC.
+# 7. Final estimates and uncertainty
+# Calculate adjusted odds ratios and 95% Wald confidence intervals
+estimates <- coef(summary(final_glm))
+results <- data.frame(
+Predictor = rownames(estimates),
+Odds_Ratio = exp(estimates[, "Estimate"]),
+Lower_95_CI = exp(estimates[, "Estimate"] -
+1.96 * estimates[, "Std. Error"]),
+Upper_95_CI = exp(estimates[, "Estimate"] +
+1.96 * estimates[, "Std. Error"]),
+P_value = estimates[, "Pr(>|z|)"]
+)
+# Exclude intercept from the results table
+results <- results[-1, ]
+print(results, row.names = FALSE)
+100 * (results$Odds_Ratio - 1)
+# Illustrative comparison of injury probabilities
+example_players <- data.frame(
+age = c(25, 25),
+training_load = c(2, 5),
+prev_injuries = c(1, 1)
+)
+example_players$predicted_probability <- predict(
+final_glm,
+newdata = example_players,
+type = "response"
+)
+print(example_players)
+# 8. Diagnostics and goodness of fit
+# Convergence and overall likelihood ratio test
+final_glm$converged
+anova(M0, final_glm, test = "Chisq")
+# McFadden's pseudo R-squared
+1 - as.numeric(logLik(final_glm) / logLik(M0))
+# Pearson dispersion statistic
+sum(residuals(final_glm, type = "pearson")^2) /
+df.residual(final_glm)
+# Diagnostic plots
+par(mfrow = c(1, 2))
+plot(fitted(final_glm), residuals(final_glm, type = "pearson"),
+xlab = "Fitted probabilities", ylab = "Pearson residuals",
+main = "Residuals vs fitted", pch = 19, col = "steelblue")
+abline(h = 0, lty = 2)
+plot(cooks.distance(final_glm), type = "h",
+ylab = "Cook's distance", main = "Influential observations")
+abline(h = 4 / nrow(players), col = "red", lty = 2)
+par(mfrow = c(1, 1))
+# 9. Model calibration
+# Compare observed and predicted probabilities in ten risk groups
+calibration <- data.frame(observed = players$injured,
+predicted = fitted(final_glm))
+calibration$group <- cut(
+rank(calibration$predicted, ties.method = "first"),
+breaks = 10, labels = FALSE)
+calibration_summary <- aggregate(
+cbind(observed, predicted) ~ group, data = calibration, FUN = mean)
+print(calibration_summary)
+# Plot calibration with a perfect-calibration reference line
+plot(calibration_summary$predicted, calibration_summary$observed,
+xlab = "Predicted injury probability",
+ylab = "Observed injury proportion", main = "Model calibration",
+xlim = c(0, 0.6), ylim = c(0, 0.6), pch = 19, col = "steelblue")
+abline(a = 0, b = 1, lty = 2)
+# 10. Sensitivity analysis
+# Identify potentially influential observations
+cook <- cooks.distance(final_glm)
+influential <- which(cook > 4 / nrow(players))
+length(influential)
+100 * length(influential) / nrow(players)
+max(cook)
+# Refit excluding flagged observations for sensitivity analysis only
+sensitivity_model <- glm(
+injured ~ age + training_load + prev_injuries,
+family = binomial, data = players[-influential, ])
+cbind(Original = coef(final_glm), Sensitivity = coef(sensitivity_model))
+exp(cbind(Original = coef(final_glm),
+Sensitivity = coef(sensitivity_model)))
+summary(sensitivity_model)
+# Associations remain positive but increase in magnitude.
+# All 620 observations are retained in the primary analysis.
+# 11. Supplementary diagnostics (lecturer's GLM guidance)
+n <- nobs(final_glm)
+p <- length(coef(final_glm))
+cook_threshold <- 8 / (n - 2*p)
+influential_lecturer <- which(cook > cook_threshold)
+print(cook_threshold)
+print(length(influential_lecturer))
+# Repeat sensitivity analysis using lecturer's threshold
+sensitivity_lecturer <- glm(
+injured ~ age + training_load + prev_injuries,
+family = binomial, data = players[-influential_lecturer, ])
+print(cbind(Original = coef(final_glm),
+Sensitivity = coef(sensitivity_lecturer)))
+print(exp(cbind(Original = coef(final_glm),
+Sensitivity = coef(sensitivity_lecturer))))
+print(summary(sensitivity_lecturer))
+# Leverage and overlap with influence
+leverage <- hatvalues(final_glm)
+leverage_threshold <- 2*p/n
+high_leverage <- which(leverage > leverage_threshold)
+print(leverage_threshold)
+print(length(high_leverage))
+overlap <- intersect(high_leverage, influential_lecturer)
+print(length(overlap))
+# Save supplementary plots to the workspace outputs folder
+# Run from the repository root; adjust data path if necessary.
+dir.create("outputs", showWarnings = FALSE)
+png("outputs/injury_leverage.png", width = 1000, height = 700)
+plot(leverage, type = "h", xlab = "Observation",
+ylab = "Leverage", main = "Leverage plot")
+abline(h = leverage_threshold, lty = 2)
+dev.off()
+png("outputs/injury_cooks_thresholds.png", width = 1000, height = 700)
+plot(cook, type = "h", xlab = "Observation",
+ylab = "Cook's distance", main = "Influence screening")
+abline(h = 4/n, lty = 2)
+abline(h = cook_threshold, lty = 3)
+legend("topright", c("4/n", "8/(n-2p)"), lty = c(2, 3))
+dev.off()
+# Standardised deviance residuals and normal Q-Q plot
+std_res <- rstandard(final_glm, type = "deviance")
+print(sum(abs(std_res) > 2))
+print(sum(abs(std_res) > 3))
+png("outputs/injury_standardised_residuals.png",
+width = 1400, height = 800)
+par(mfrow = c(1, 2))
+plot(fitted(final_glm), std_res,
+xlab = "Fitted probabilities",
+ylab = "Standardised deviance residuals",
+main = "Residuals vs fitted")
+abline(h = 0, lt
+qqnorm(std_res)
+qqline(std_res)
+par(mfrow = c(1, 1))
+dev.off()
+# Normal residuals are not required for binary logistic regression.
+# Pearson dispersion is descriptive for ungrouped binary data.
+# Retain all observations in the primary model.
+# 12. Reproducibility information
+sessionInfo()
