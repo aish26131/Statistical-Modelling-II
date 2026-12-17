@@ -121,8 +121,6 @@ The numerical training-load model is a reasonable parsimonious description of ob
 7. Reproduction and sources
 Run source("code/Week 5.R") from the repository root with the original two group CSVs present (see README). The code generates the tables, figures, text and bootstrap records. verification/verify_week5.py independently reproduces the supplied Python output. No individual-report dataset is needed.
 
-Source basis: MTH6134 Data Brief (p. 2, Week 5); Group Project Brief (pp. 1–3, model assessment, uncertainty, reproducibility and contribution evidence); Working as a Group (pp. 1–2, retain code/outputs and decision notes); Writing Tips (pp. 1–2, model justification, interpretation, confidence intervals and non-causal language). Repository sources: Week 4 R, Week 3 R, decision log. Analysis design, independent computation and draft were AI-assisted; verify and discuss before committing under your own name.
-
 **FINAL PROJECT**
 
 **Aishvini Analysis 1: Player Injury Risk — Analytical Decisions Log**
