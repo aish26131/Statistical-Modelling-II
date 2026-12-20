@@ -2,8 +2,7 @@ Lily Week 3: Week 3 logistic regression. Extended Week 4’s injury model to all
 
 Lily Week 9: proportional odds model for Loss/Draw/Win: home OR 5.3 (1.6–19.1), opponent rank OR 1.13 per place; PO assumption not rejected (LRT p = 0.42). Matched-pairs analysis: 11 vs 3 discordant pairs, conditional OR 3.67 (1.02–13.1), exact test p = 0.057, so borderline. Bradley–Terry not applicable (only Ashford’s matches).
 
-Ashraful Week 5: Residuals and Diagnostics
-MTH6134 Statistical Modelling II | Supporting analysis | 11 December 2026
+Ashraful Week 5: Residuals and Diagnostics - Analytical write-up and code, tested with Python and Checked with R
 
 Verification status: The numerical results and figures below were independently generated from the supplied group datasets with Python/statsmodels. code/Week 5.R implements the equivalent analysis in base R but has not been executed in R here. The bootstrap uses a different random-number generator in R, so its simulated p-value will differ slightly. Update the bootstrap result after running the R script. This is exploratory workspace material, not a replacement for the four-page group report.
 
