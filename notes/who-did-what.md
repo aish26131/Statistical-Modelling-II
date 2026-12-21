@@ -10,10 +10,6 @@ Lily uploaded the Week 3 Code and Outputs
 
 Lily uploaded the Week 9 Code and Outputs
 
-Lily messaged Ash and Jordan on the group chat to ask for an update on their contributions. They replied they would try to get it working. they did not contribute further.
-
-Because Ash and Jordan didn’t contribute, the analysis and writing were split between Lily, Aishvini and Zhuoning. 
-
 Aishvini uploaded the Week 10 Code and Outputs.
 
 Aishvini uploaded the Week 11 Code and Outputs.
@@ -39,9 +35,10 @@ Present:Lily Aishvini, Zhuoning
 Absent: Ash, Jordan (both in the group chat where the meeting took place; did not respond)
 
 Decisions and tasks:
-- Zhuoning: Week 5 suggestions – deadline [13/12]
 - Aishvini: Group Contribution Summary (log) and submitting it – deadline [13/12]
 - Lily: assemble the final report PDF and submit it – deadline [13/12]
+
+Ash uploaded the Week 5 Code and Outputs - an analytical write-up assessing the Week 4 model including diagnostics and goodness of fit. Initially analysed with Python, and double-checked with R.
 
 Lily: checked the R appendix runs, trimming to 4 pages
 
